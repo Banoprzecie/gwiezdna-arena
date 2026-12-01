@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarmforge Arena — nowy adres</title>
+<meta http-equiv="refresh" content="0; url=https://banoprzecie.github.io/swarmforge-arena/zmiany.html">
+<link rel="canonical" href="https://banoprzecie.github.io/swarmforge-arena/">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #02030a; color: #9ab; font: 18px ui-monospace, Menlo, monospace; text-align: center; padding: 24px; box-sizing: border-box; }
+  h1 { color: #5ff; font-size: 28px; margin: 0 0 16px; }
+  a { color: #ffd23f; }
+</style>
+<script>
+  // gra przeniosła się pod nowy adres; ścieżka po /gwiezdna-arena/ (np. zmiany.html) jest zachowywana
+  (function () {
+    var rest = location.pathname.replace(/^\/gwiezdna-arena\/?/, '');
+    location.replace('https://banoprzecie.github.io/swarmforge-arena/' + rest + location.search + location.hash);
+  })();
+  // stary service worker przestaje działać
+  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { if (r.scope.indexOf('/gwiezdna-arena/') >= 0) r.unregister(); }); });
+</script>
+</head>
+<body>
+<div>
+  <h1>SWARMFORGE ARENA</h1>
+  <p>Gra przeniosła się pod nowy adres. Postęp zostaje.<br>The game has moved to a new address. Your progress is kept.</p>
+  <p><a href="https://banoprzecie.github.io/swarmforge-arena/">banoprzecie.github.io/swarmforge-arena</a></p>
+</div>
+</body>
+</html>
